@@ -29,7 +29,7 @@
         </tr>
       </thead>
       <tbody>
-        @for (row of data; track row['id']) {
+        @for (row of paginatedData; track row['id']) {
           <tr>
             @for (column of columns; track column.key) {
               <td>
@@ -71,4 +71,35 @@
       </tbody>
     </table>
   </div>
+
+  @if (showPagination) {
+    <div class="pagination">
+      <label>
+        <span>Page size</span>
+        <select [value]="pageSize" (change)="onPageSizeChange($any($event.target).value)">
+          @for (option of pageSizeOptions; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      </label>
+
+      <div class="pagination-summary">
+        <span>Showing {{ showingFrom }}-{{ showingTo }} of {{ totalItems }}</span>
+      </div>
+
+      <div class="pagination-actions">
+        <button type="button" class="secondary-button" [disabled]="currentPage === 1" (click)="previousPage()">
+          Previous
+        </button>
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="currentPage === totalPages"
+          (click)="nextPage()"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  }
 }

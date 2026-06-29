@@ -18,6 +18,7 @@ Course Management Dashboard is a small Angular application for managing course r
 - Search courses by Course Name.
 - Filter courses by Status.
 - Sort courses by price using Default, Lowest Price, or Highest Price.
+- Paginate filtered and sorted course results.
 - Add new courses with reactive form validation.
 - Edit existing courses using the same course form.
 - Delete courses after confirmation.
@@ -40,6 +41,14 @@ npm start
 ```
 
 The application runs with Angular's development server. Open the URL printed in the terminal, usually `http://localhost:4200/`.
+
+## Unit Tests
+
+Run the basic Jasmine and Karma test suite with:
+
+```bash
+npm test
+```
 
 ## Local Storage
 

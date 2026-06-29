@@ -23,13 +23,13 @@ import { CourseService } from '../../services/course.service';
 })
 export class CourseList implements OnInit {
   courses: Course[] = [];
-  searchTerm = '';
-  statusFilter: CourseStatus | '' = '';
   priceSort: PriceSort = 'default';
   loading = false;
   errorMessage = '';
   coursePendingDelete: Course | null = null;
 
+  private courseSearchTerm = '';
+  private selectedStatus: CourseStatus | '' = '';
   readonly statuses: CourseStatus[] = ['Active', 'Draft', 'Archived'];
   readonly columns: TableColumn[] = [
     { key: 'id', label: 'ID' },
@@ -51,7 +51,23 @@ export class CourseList implements OnInit {
   private readonly courseService = inject(CourseService);
   private readonly toastService = inject(ToastService);
 
-  get displayedCourses(): Course[] {
+  get searchTerm(): string {
+    return this.courseSearchTerm;
+  }
+
+  set searchTerm(value: string) {
+    this.courseSearchTerm = value;
+  }
+
+  get statusFilter(): CourseStatus | '' {
+    return this.selectedStatus;
+  }
+
+  set statusFilter(value: CourseStatus | '') {
+    this.selectedStatus = value;
+  }
+
+  get filteredAndSortedCourses(): Course[] {
     const query = this.searchTerm.trim().toLowerCase();
 
     const filteredCourses = this.courses.filter((course) => {
@@ -72,7 +88,7 @@ export class CourseList implements OnInit {
   }
 
   get tableData(): Record<string, unknown>[] {
-    return this.displayedCourses.map((course) => ({
+    return this.filteredAndSortedCourses.map((course) => ({
       id: course.id,
       courseName: course.courseName,
       instructorName: course.instructorName,
@@ -153,6 +169,10 @@ export class CourseList implements OnInit {
           this.toastService.error();
         }
       });
+  }
+
+  updatePriceSort(sort: PriceSort): void {
+    this.priceSort = sort;
   }
 
   private findCourseFromRow(row: Record<string, unknown>): Course | undefined {

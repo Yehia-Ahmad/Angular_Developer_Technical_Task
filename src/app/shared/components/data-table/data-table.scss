@@ -130,8 +130,43 @@ th {
   outline-offset: 2px;
 }
 
+.pagination {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.pagination label {
+  min-width: 120px;
+}
+
+.pagination-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #526070;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pagination-actions {
+  display: flex;
+  gap: 10px;
+}
+
 @media (max-width: 640px) {
   .table-controls {
     display: block;
+  }
+
+  .pagination {
+    display: grid;
+  }
+
+  .pagination-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }
