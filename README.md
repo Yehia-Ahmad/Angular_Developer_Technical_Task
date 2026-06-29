@@ -17,10 +17,14 @@ Course Management Dashboard is a small Angular application for managing course r
 - View all courses in a responsive table.
 - Search courses by Course Name.
 - Filter courses by Status.
+- Sort courses by price using Default, Lowest Price, or Highest Price.
 - Add new courses with reactive form validation.
 - Edit existing courses using the same course form.
 - Delete courses after confirmation.
 - View course details.
+- Reusable table component.
+- Loading skeleton for the Courses List page.
+- Toast notifications for create, update, delete, and operation errors.
 - Loading, empty, and error states.
 
 ## Installation

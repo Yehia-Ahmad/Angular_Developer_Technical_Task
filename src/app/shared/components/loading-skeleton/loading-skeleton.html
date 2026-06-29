@@ -1,0 +1,10 @@
+<div class="skeleton" aria-label="Loading courses">
+  <div class="skeleton-row skeleton-heading"></div>
+  @for (row of [1, 2, 3, 4]; track row) {
+    <div class="skeleton-row">
+      @for (cell of [1, 2, 3, 4, 5, 6]; track cell) {
+        <span></span>
+      }
+    </div>
+  }
+</div>

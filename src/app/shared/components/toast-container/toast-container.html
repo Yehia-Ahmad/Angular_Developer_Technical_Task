@@ -1,0 +1,10 @@
+<div class="toast-stack" aria-live="polite" aria-atomic="true">
+  @for (toast of messages$ | async; track toast.id) {
+    <div class="toast" [class.error]="toast.type === 'error'">
+      <span>{{ toast.message }}</span>
+      <button type="button" aria-label="Dismiss notification" (click)="toastService.dismiss(toast.id)">
+        x
+      </button>
+    </div>
+  }
+</div>

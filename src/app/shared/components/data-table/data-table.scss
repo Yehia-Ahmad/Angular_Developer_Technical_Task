@@ -1,0 +1,137 @@
+.table-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  min-width: 190px;
+}
+
+label span {
+  color: #344258;
+  font-weight: 700;
+}
+
+select {
+  min-height: 40px;
+  border: 1px solid #bdc7d6;
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: #ffffff;
+}
+
+select:focus {
+  border-color: #1f6feb;
+  outline: 3px solid rgba(31, 111, 235, 0.14);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  color: #526070;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.status {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #20411f;
+  background: #e5f6df;
+  font-weight: 700;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  white-space: nowrap;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.action-button i {
+  width: 14px;
+  font-size: 14px;
+  line-height: 1;
+  text-align: center;
+}
+
+.action-button-view {
+  color: #2563eb;
+  border-color: #3b82f6;
+}
+
+.action-button-view:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.action-button-edit {
+  color: #059669;
+  border-color: #10b981;
+}
+
+.action-button-edit:hover {
+  border-color: #059669;
+  background: #ecfdf5;
+}
+
+.action-button-delete {
+  color: #dc2626;
+  border-color: #ef4444;
+}
+
+.action-button-delete:hover {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.action-button:focus-visible {
+  outline: 3px solid rgba(31, 111, 235, 0.22);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .table-controls {
+    display: block;
+  }
+}
