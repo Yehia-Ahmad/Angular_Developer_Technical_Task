@@ -1,0 +1,93 @@
+<form class="course-form" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-grid">
+    <label class="field">
+      <span>Course Name</span>
+      <input type="text" formControlName="courseName" />
+      @if (hasError('courseName')) {
+        <small>
+          @if (form.controls.courseName.hasError('required')) {
+            Course Name is required.
+          } @else {
+            Course Name must be at least 3 characters.
+          }
+        </small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Instructor Name</span>
+      <input type="text" formControlName="instructorName" />
+      @if (hasError('instructorName')) {
+        <small>Instructor Name is required.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Category</span>
+      <input type="text" formControlName="category" />
+      @if (hasError('category')) {
+        <small>Category is required.</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Duration in Hours</span>
+      <input type="number" min="1" step="1" formControlName="duration" />
+      @if (hasError('duration')) {
+        <small>
+          @if (form.controls.duration.hasError('required')) {
+            Duration is required.
+          } @else if (form.controls.duration.hasError('pattern')) {
+            Duration must be a number.
+          } @else {
+            Duration must be greater than zero.
+          }
+        </small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Price</span>
+      <input type="number" min="0" step="0.01" formControlName="price" />
+      @if (hasError('price')) {
+        <small>
+          @if (form.controls.price.hasError('required')) {
+            Price is required.
+          } @else if (form.controls.price.hasError('pattern')) {
+            Price must be a number.
+          } @else {
+            Price must be at least 0.
+          }
+        </small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Status</span>
+      <select formControlName="status">
+        <option value="">Select status</option>
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+      @if (hasError('status')) {
+        <small>Status is required.</small>
+      }
+    </label>
+  </div>
+
+  <label class="field full-width">
+    <span>Description</span>
+    <textarea rows="5" maxlength="500" formControlName="description"></textarea>
+    @if (hasError('description')) {
+      <small>Description cannot exceed 500 characters.</small>
+    }
+  </label>
+
+  <div class="form-actions">
+    <button type="button" class="secondary-button" (click)="cancelForm.emit()">Back</button>
+    <button type="submit" class="primary-button" [disabled]="submitting">
+      {{ submitting ? 'Saving...' : 'Save Course' }}
+    </button>
+  </div>
+</form>

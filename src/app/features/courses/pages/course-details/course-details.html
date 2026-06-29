@@ -1,0 +1,53 @@
+<section class="page-panel">
+  @if (loading) {
+    <app-state-message title="Loading course" message="Please wait while the course details are loaded." />
+  } @else if (errorMessage) {
+    <app-state-message title="Unable to load course" [message]="errorMessage" />
+    <div class="actions">
+      <button type="button" class="secondary-button" (click)="backToList()">Back</button>
+    </div>
+  } @else if (course) {
+    <div class="details-header">
+      <div>
+        <h2>{{ course.courseName }}</h2>
+        <p>{{ course.instructorName }}</p>
+      </div>
+      <span class="status">{{ course.status }}</span>
+    </div>
+
+    <dl class="details-grid">
+      <div>
+        <dt>Instructor</dt>
+        <dd>{{ course.instructorName }}</dd>
+      </div>
+      <div>
+        <dt>Category</dt>
+        <dd>{{ course.category }}</dd>
+      </div>
+      <div>
+        <dt>Duration</dt>
+        <dd>{{ course.duration }}</dd>
+      </div>
+      <div>
+        <dt>Price</dt>
+        <dd>{{ course.price }}</dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd>{{ course.status }}</dd>
+      </div>
+      <div>
+        <dt>Created Date</dt>
+        <dd>{{ course.createdDate }}</dd>
+      </div>
+      <div class="description">
+        <dt>Description</dt>
+        <dd>{{ course.description || 'No description provided.' }}</dd>
+      </div>
+    </dl>
+
+    <div class="actions">
+      <button type="button" class="secondary-button" (click)="backToList()">Back</button>
+    </div>
+  }
+</section>

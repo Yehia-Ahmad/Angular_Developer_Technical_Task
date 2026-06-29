@@ -1,0 +1,22 @@
+<section class="page-panel">
+  <div class="page-title">
+    <h2>{{ isEditMode ? 'Edit Course' : 'Add Course' }}</h2>
+  </div>
+
+  @if (loading) {
+    <app-state-message title="Loading course" message="Please wait while the course is loaded." />
+  } @else if (errorMessage && isEditMode && !course) {
+    <app-state-message title="Unable to load course" [message]="errorMessage" />
+  } @else {
+    @if (errorMessage) {
+      <p class="form-error">{{ errorMessage }}</p>
+    }
+
+    <app-course-form
+      [course]="course"
+      [submitting]="submitting"
+      (saveCourse)="saveCourse($event)"
+      (cancelForm)="backToList()"
+    />
+  }
+</section>

@@ -1,0 +1,77 @@
+<section class="page-panel">
+  <div class="toolbar">
+    <div class="filters">
+      <label>
+        <span>Search by Course Name</span>
+        <input type="search" [(ngModel)]="searchTerm" placeholder="Search courses" />
+      </label>
+
+      <label>
+        <span>Status</span>
+        <select [(ngModel)]="statusFilter">
+          <option value="">All statuses</option>
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ status }}</option>
+          }
+        </select>
+      </label>
+    </div>
+
+    <a routerLink="/courses/add" class="primary-button">Add Course</a>
+  </div>
+
+  @if (loading) {
+    <app-state-message title="Loading courses" message="Please wait while courses are loaded." />
+  } @else if (errorMessage) {
+    <app-state-message title="Unable to load courses" [message]="errorMessage" />
+  } @else if (!courses.length) {
+    <app-state-message title="No courses found" message="Add a course to start managing the catalog." />
+  } @else if (!filteredCourses.length) {
+    <app-state-message title="No matching courses" message="Adjust the course name search or status filter." />
+  } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Course Name</th>
+            <th>Instructor Name</th>
+            <th>Category</th>
+            <th>Duration</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Created Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (course of filteredCourses; track course.id) {
+            <tr>
+              <td>{{ course.id }}</td>
+              <td>{{ course.courseName }}</td>
+              <td>{{ course.instructorName }}</td>
+              <td>{{ course.category }}</td>
+              <td>{{ course.duration }}</td>
+              <td>{{ course.price }}</td>
+              <td><span class="status">{{ course.status }}</span></td>
+              <td>{{ course.createdDate }}</td>
+              <td>
+                <div class="row-actions">
+                  <a [routerLink]="['/courses', course.id]" class="text-button">View</a>
+                  <a [routerLink]="['/courses', course.id, 'edit']" class="text-button">Edit</a>
+                  <button
+                    type="button"
+                    class="text-button danger-text-button"
+                    (click)="deleteCourse(course)"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
