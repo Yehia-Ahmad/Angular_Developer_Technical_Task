@@ -1,0 +1,9 @@
+@if (request$ | async; as request) {
+  <app-confirmation-modal
+    [title]="request.title"
+    [message]="request.message"
+    [confirmLabel]="request.confirmLabel"
+    (cancelled)="confirmationService.resolve(false)"
+    (confirmed)="confirmationService.resolve(true)"
+  />
+}

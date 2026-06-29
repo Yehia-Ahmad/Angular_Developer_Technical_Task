@@ -1,5 +1,5 @@
-<div class="modal-backdrop" role="presentation"  (click)="cancelled.emit()">
-  <section class="modal" role="dialog" aria-modal="true" [attr.aria-label]="title">
+<div class="modal-backdrop" role="presentation" (click)="cancelled.emit()">
+  <section class="modal" role="dialog" aria-modal="true" [attr.aria-label]="title" (click)="$event.stopPropagation()">
     <h2>{{ title }}</h2>
     <p>{{ message }}</p>
     <div class="modal-actions">

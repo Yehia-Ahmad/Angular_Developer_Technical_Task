@@ -1,6 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, ViewChild, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { Observable, finalize } from 'rxjs';
+import { ConfirmationService } from '../../../../core/services/confirmation.service';
 import { ToastService } from '../../../../core/services/toast.service';
 import { StateMessage } from '../../../../shared/components/state-message/state-message';
 import { CourseForm } from '../../components/course-form/course-form';
@@ -14,15 +15,19 @@ import { CourseService } from '../../services/course.service';
   styleUrl: './course-form-page.scss'
 })
 export class CourseFormPage implements OnInit {
+  @ViewChild(CourseForm) private courseForm?: CourseForm;
+
   course: Course | null = null;
   loading = false;
   submitting = false;
   errorMessage = '';
+  private submittedSuccessfully = false;
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly courseService = inject(CourseService);
   private readonly toastService = inject(ToastService);
+  private readonly confirmationService = inject(ConfirmationService);
 
   get courseId(): number | null {
     const id = this.route.snapshot.paramMap.get('id');
@@ -52,6 +57,7 @@ export class CourseFormPage implements OnInit {
       .pipe(finalize(() => (this.submitting = false)))
       .subscribe({
         next: () => {
+          this.submittedSuccessfully = true;
           this.toastService.success(
             this.isEditMode ? 'Course updated successfully.' : 'Course created successfully.'
           );
@@ -66,6 +72,18 @@ export class CourseFormPage implements OnInit {
 
   backToList(): void {
     this.router.navigateByUrl('/courses');
+  }
+
+  canDeactivate(): boolean | Observable<boolean> {
+    if (this.submittedSuccessfully || !this.courseForm?.form.dirty) {
+      return true;
+    }
+
+    return this.confirmationService.confirm({
+      title: 'Unsaved Changes',
+      message: 'You have unsaved changes. Are you sure you want to leave?',
+      confirmLabel: 'Leave'
+    });
   }
 
   private loadCourse(id: number): void {

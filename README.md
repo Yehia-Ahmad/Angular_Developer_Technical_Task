@@ -26,6 +26,7 @@ Course Management Dashboard is a small Angular application for managing course r
 - Reusable table component.
 - Loading skeleton for the Courses List page.
 - Toast notifications for create, update, delete, and operation errors.
+- Route guards for invalid course IDs and unsaved course form changes.
 - Loading, empty, and error states.
 
 ## Installation
@@ -49,6 +50,19 @@ Run the basic Jasmine and Karma test suite with:
 ```bash
 npm test
 ```
+
+## Bonus Features
+
+- Reusable table component.
+- Loading skeleton.
+- Toast notifications.
+- Confirmation modal.
+- Sorting by price.
+- Pagination.
+- Basic unit tests.
+- Route Guards:
+  - Course Exists Guard redirects invalid course IDs back to the Courses List page.
+  - Unsaved Changes Guard asks before leaving dirty add/edit course forms.
 
 ## Local Storage
 
